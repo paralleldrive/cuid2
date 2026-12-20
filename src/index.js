@@ -108,7 +108,7 @@ const init = ({
   length = defaultLength,
   fingerprint = createFingerprint({ random: rand }),
 } = {}) => {
-  if (length > bigLength) {
+  if (!Number.isInteger(length) || length < 2 || length > bigLength) {
     throw new Error(
       `Length must be between 2 and ${bigLength}. Received: ${length}`,
     );
