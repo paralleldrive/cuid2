@@ -120,6 +120,40 @@ describe("Cuid2", async (assert) => {
       expected: true,
     });
   }
+
+  {
+    const invalidLengths = [1, 0, -5, 2.5, NaN, Infinity, "abc"];
+    const actual = invalidLengths.map((length) => {
+      try {
+        init({ length });
+        return false;
+      } catch (error) {
+        return error.message.includes(
+          `Length must be between 2 and 32. Received: ${length}`,
+        );
+      }
+    });
+    const expected = invalidLengths.map(() => true);
+
+    assert({
+      given: "a length that is not an integer between 2 and 32",
+      should: "throw an error naming the received length",
+      actual,
+      expected,
+    });
+  }
+
+  {
+    const id = init({ length: 2 })();
+    info(id);
+
+    assert({
+      given: "the minimum valid length (2)",
+      should: "return a valid cuid of length 2",
+      actual: id.length === 2 && isCuid(id),
+      expected: true,
+    });
+  }
 });
 
 describe("createCounter", async (assert) => {
